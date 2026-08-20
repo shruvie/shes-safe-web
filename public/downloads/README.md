@@ -3,7 +3,7 @@
 The download button on the site points at `/downloads/shes-safe.apk`.
 
 Build and drop a **signed release** build in this folder:
-
+ 
 ```bash
 cd ../shez_safe
 flutter build apk --release
