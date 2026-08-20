@@ -1,0 +1,422 @@
+import { useEffect, useRef, useState } from 'react'
+import './App.css'
+
+/** Where the signed release APK lives. Swap for your hosted build. */
+const APK_URL = '/downloads/shes-safe.apk'
+
+/* The five onboarding slides, lifted from the app so the site and the first
+   run of the app tell the same story in the same words. */
+const slides = [
+  {
+    image: '/app/onboarding_img1.png',
+    title: 'Welcome!',
+    tagline: 'Your safety, always within reach.',
+    body: 'Stay connected, stay prepared, and feel safer wherever you go.',
+    onLilac: true,
+  },
+  {
+    image: '/app/onboarding_img2.png',
+    title: 'Emergency Help!',
+    tagline: 'Help when you need it.',
+    body: 'Send an SOS alert to your trusted contacts with one tap.',
+    onLilac: true,
+  },
+  {
+    image: '/app/onboarding_img3.png',
+    title: 'Stay Connected',
+    tagline: 'Your people, your safety net',
+    body: 'Add emergency contacts who can be there when you need them most.',
+    onLilac: false,
+  },
+  {
+    image: '/app/onboarding_img4.png',
+    title: 'Safe Routes!',
+    tagline: 'Know your way, feel safer.',
+    body: 'Plan a journey, see how an area reads, and pick the way you trust.',
+    onLilac: true,
+  },
+  {
+    image: '/app/onboarding_img5.png',
+    title: 'You’re in Control!',
+    tagline: 'Safety that works for you.',
+    body: 'Set up your safety profile and take control of your journey.',
+    onLilac: false,
+  },
+]
+
+const features = [
+  {
+    icon: 'sos',
+    title: 'One-tap SOS',
+    body:
+      'Hold the SOS button and every trusted contact gets an alert with your live location. Calling the police is one tap away on the same screen.',
+    tone: 'sos',
+  },
+  {
+    icon: 'people',
+    title: 'Your safety circle',
+    body:
+      'Invite the people you actually trust over WhatsApp. They see your alerts, your check-ins, and where you are when it matters.',
+  },
+  {
+    icon: 'route',
+    title: 'Safe journeys',
+    body:
+      'Set a destination and compare routes before you leave, so you travel the way that feels right rather than the way that is shortest.',
+  },
+  {
+    icon: 'walk',
+    title: 'Walk with me',
+    body:
+      'Start a walk and your circle watches it in real time. Miss a check-in and they know — no explaining, no phone call needed.',
+  },
+  {
+    icon: 'place',
+    title: 'Find safe places',
+    body:
+      'Pharmacies, cafes and stations nearby, each read for lighting, crowd and area status, so you know what you are walking into.',
+    tone: 'safe',
+  },
+  {
+    icon: 'flag',
+    title: 'Report an incident',
+    body:
+      'Log what happened, where and when. Your reports help the next woman walking the same street after dark.',
+  },
+]
+
+const steps = [
+  {
+    n: '01',
+    title: 'Create your safety profile',
+    body: 'Sign up in under a minute — name, number, and the basics your contacts would need.',
+  },
+  {
+    n: '02',
+    title: 'Add your trusted contacts',
+    body: 'Invite three or four people by WhatsApp. They confirm, and your circle is live.',
+  },
+  {
+    n: '03',
+    title: 'Head out covered',
+    body: 'Start a journey, start a walk, or just carry it. SOS is always one hold away.',
+  },
+]
+
+const faqs = [
+  {
+    q: 'Is She’s Safe free?',
+    a: 'Yes. Every safety feature — SOS, walk with me, safe routes, incident reports — is free, and we have no plans to put safety behind a paywall.',
+  },
+  {
+    q: 'Who can see my location?',
+    a: 'Only the trusted contacts you invite, and only when you raise an SOS or start a walk or journey. Nothing is shared in the background.',
+  },
+  {
+    q: 'Does it work without internet?',
+    a: 'SOS falls back to your phone’s messaging and dialler, so your contacts and the police can still be reached on a weak connection. Maps and safe places need data.',
+  },
+  {
+    q: 'Is it on the App Store and Play Store?',
+    a: 'Both listings are on the way. Until they are live you can install the Android build directly from this page.',
+  },
+]
+
+function Icon({ name }) {
+  const paths = {
+    sos: <path d="M12 2 3 6v6c0 5 3.8 9.2 9 10 5.2-.8 9-5 9-10V6l-9-4Zm0 5v6m0 3.5v.5" />,
+    people: (
+      <>
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5.5a3 3 0 0 1 0 5.8M18 14.4A5.6 5.6 0 0 1 21.5 20" />
+      </>
+    ),
+    route: (
+      <>
+        <circle cx="6" cy="5.5" r="2.5" />
+        <circle cx="18" cy="18.5" r="2.5" />
+        <path d="M6 8v4a4 4 0 0 0 4 4h4" />
+      </>
+    ),
+    walk: (
+      <>
+        <circle cx="13" cy="4" r="2" />
+        <path d="m9 21 2.5-6L9 12l1-5 3.5 2 3 1M11.5 15 9.5 21m4-6 2.5 6" />
+      </>
+    ),
+    place: (
+      <>
+        <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </>
+    ),
+    flag: <path d="M5 21V4m0 1h11l-2 4 2 4H5" />,
+  }
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  )
+}
+
+/** The phone frame used in the hero and the tour, wrapping one slide. */
+function Phone({ index, className = '' }) {
+  const slide = slides[index]
+  return (
+    <div className={`phone ${slide.onLilac ? 'on-lilac' : 'on-white'} ${className}`}>
+      <div className="phone-screen">
+        <span className="skip">Skip &rarr;</span>
+        <div className="art">
+          {slide.onLilac && <span className="disc" />}
+          <img src={slide.image} alt="" loading="lazy" />
+        </div>
+        <div className="copy">
+          <h3>{slide.title}</h3>
+          <p className="tagline">{slide.tagline}</p>
+          <p className="body">{slide.body}</p>
+        </div>
+        <span className="cta">{index === 0 ? 'Get Started' : 'Continue'}</span>
+        <div className="dots">
+          {slides.map((s, i) => (
+            <span key={s.title} className={i === index ? 'on' : ''} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Fades children in as they scroll into view. */
+function useReveal() {
+  const ref = useRef(null)
+  useEffect(() => {
+    const nodes = ref.current?.querySelectorAll('[data-reveal]') ?? []
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    if (reduced || !window.IntersectionObserver) {
+      nodes.forEach((n) => n.classList.add('in'))
+      return
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in')
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    )
+    nodes.forEach((n) => io.observe(n))
+    return () => io.disconnect()
+  }, [])
+  return ref
+}
+
+function App() {
+  const page = useReveal()
+  const [open, setOpen] = useState(null)
+  const [tour, setTour] = useState(0)
+
+  return (
+    <div ref={page}>
+      <header className="nav">
+        <a className="brand" href="#top">
+          <img src="/app/logo_mark.png" alt="" width="34" height="34" />
+          <span>She&rsquo;s Safe</span>
+        </a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#tour">The app</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a className="btn btn-sm" href="#get">Get the app</a>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <div className="hero-copy" data-reveal>
+            <span className="pill">Free &middot; Android &amp; iOS</span>
+            <h1>
+              Your safety,<br />
+              <em>always within reach.</em>
+            </h1>
+            <p className="lede">
+              She&rsquo;s Safe puts an SOS, your trusted people, and a safer way
+              home on one screen. Stay connected, stay prepared, and feel safer
+              wherever you go.
+            </p>
+            <div className="actions">
+              <a className="btn" href="#get">Install She&rsquo;s Safe</a>
+              <a className="btn btn-ghost" href="#features">See what it does</a>
+            </div>
+            <ul className="proof">
+              <li>
+                <strong>1 tap</strong>
+                <span>to raise an SOS</span>
+              </li>
+              <li>
+                <strong>Live</strong>
+                <span>location to your circle</span>
+              </li>
+              <li>
+                <strong>Free</strong>
+                <span>every feature, always</span>
+              </li>
+            </ul>
+          </div>
+          <div className="hero-art" data-reveal>
+            <Phone index={1} className="p-left" />
+            <Phone index={0} className="p-mid" />
+            <Phone index={2} className="p-right" />
+          </div>
+        </section>
+
+        <section id="features" className="section">
+          <div className="head" data-reveal>
+            <span className="eyebrow">What&rsquo;s inside</span>
+            <h2>Six ways it has your back</h2>
+            <p>
+              Every screen is built for the moment you actually need it &mdash;
+              quick to reach, hard to fumble.
+            </p>
+          </div>
+          <div className="grid">
+            {features.map((f) => (
+              <article className={`card ${f.tone ?? ''}`} key={f.title} data-reveal>
+                <span className="card-icon">
+                  <Icon name={f.icon} />
+                </span>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="how" className="section band">
+          <div className="head" data-reveal>
+            <span className="eyebrow">Getting started</span>
+            <h2>Set up once. Covered from then on.</h2>
+          </div>
+          <ol className="steps">
+            {steps.map((s) => (
+              <li key={s.n} data-reveal>
+                <span className="step-n">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="tour" className="section tour">
+          <div className="head" data-reveal>
+            <span className="eyebrow">A look inside</span>
+            <h2>The first five screens</h2>
+            <p>This is exactly what opening She&rsquo;s Safe looks like.</p>
+          </div>
+          <div className="tour-body" data-reveal>
+            <Phone index={tour} className="p-solo" />
+            <div className="tour-nav">
+              {slides.map((s, i) => (
+                <button
+                  key={s.title}
+                  type="button"
+                  className={i === tour ? 'on' : ''}
+                  onClick={() => setTour(i)}
+                >
+                  <strong>{s.title}</strong>
+                  <span>{s.tagline}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="get" className="section get">
+          <div className="get-inner" data-reveal>
+            <h2>Get She&rsquo;s Safe</h2>
+            <p>
+              Install it, add your people, and head out knowing they are one tap
+              away.
+            </p>
+            <div className="stores">
+              <a className="store" href={APK_URL} download>
+                <Icon name="place" />
+                <span>
+                  <small>Download for</small>
+                  <strong>Android &middot; APK</strong>
+                </span>
+              </a>
+              <span className="store soon">
+                <Icon name="route" />
+                <span>
+                  <small>Coming soon to</small>
+                  <strong>Google Play</strong>
+                </span>
+              </span>
+              <span className="store soon">
+                <Icon name="walk" />
+                <span>
+                  <small>Coming soon to</small>
+                  <strong>App Store</strong>
+                </span>
+              </span>
+            </div>
+            <p className="fine">
+              Android 8.0 and above. On first install your phone may ask you to
+              allow apps from this source &mdash; that is Android&rsquo;s normal
+              prompt for a direct download.
+            </p>
+          </div>
+        </section>
+
+        <section id="faq" className="section">
+          <div className="head" data-reveal>
+            <span className="eyebrow">Questions</span>
+            <h2>Good to know</h2>
+          </div>
+          <div className="faq" data-reveal>
+            {faqs.map((f, i) => (
+              <div className={`qa ${open === i ? 'open' : ''}`} key={f.q}>
+                <button
+                  type="button"
+                  aria-expanded={open === i}
+                  onClick={() => setOpen(open === i ? null : i)}
+                >
+                  <span>{f.q}</span>
+                  <i aria-hidden="true" />
+                </button>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="foot-brand">
+          <img src="/app/logo_mark_white.png" alt="" width="30" height="30" />
+          <span>She&rsquo;s Safe</span>
+        </div>
+        <p>Your safety, always within reach.</p>
+        <small>
+          In an emergency, always call your local emergency number. India: 112
+          &middot; Women&rsquo;s helpline: 1091
+        </small>
+      </footer>
+    </div>
+  )
+}
+
+export default App
