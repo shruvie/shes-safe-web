@@ -20,11 +20,14 @@ npm run preview  # serve the production build
 - `src/App.css` — layout and components.
 - `public/app/` — logo marks and the five onboarding illustrations, copied
   from `shez_safe/assets/`.
-- `public/downloads/` — where the release APK goes; see the README in there.
+- `public/downloads/shes-safe.apk` — the build the install buttons serve.
+  See [APK-NOTES.md](./APK-NOTES.md).
 
 ## Before going live
 
-1. Drop a signed release APK at `public/downloads/shes-safe.apk`.
+1. Swap the current debug APK for a signed release build — see
+   [APK-NOTES.md](./APK-NOTES.md), which also covers the `.apk` MIME type and
+   why GitHub Pages will not host a file this size.
 2. Replace the two "Coming soon" store tiles with real store links once the
    listings are published.
 3. Optional: the onboarding PNGs total ~5 MB. Converting them to WebP would

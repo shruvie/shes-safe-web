@@ -154,7 +154,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 30px 0 34px;
+  margin: 30px 0 12px;
+}
+.btn svg {
+  width: 19px;
+  height: 19px;
+  margin-right: 9px;
+}
+
+.under-cta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.under-cta a {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .proof {
@@ -563,6 +579,52 @@ a.store:hover {
 .store.soon svg,
 .store.soon small {
   color: rgba(255, 255, 255, 0.75);
+}
+
+.install-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  max-width: 900px;
+  margin: 8px auto 24px;
+  padding: 0;
+  list-style: none;
+  counter-reset: install;
+  text-align: left;
+}
+.install-steps li {
+  counter-increment: install;
+  position: relative;
+  padding: 18px 20px 18px 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.install-steps li::before {
+  content: counter(install);
+  position: absolute;
+  left: 18px;
+  top: 17px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary-dark);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.install-steps strong {
+  font-weight: 600;
+}
+.install-steps em {
+  font-style: normal;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 1px 6px;
+  border-radius: 5px;
 }
 
 .fine {

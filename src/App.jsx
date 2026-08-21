@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-/** Where the signed release APK lives. Swap for your hosted build. */
+/** The Android build served from public/downloads/. */
 const APK_URL = '/downloads/shes-safe.apk'
+const APK_SIZE = '117 MB'
 
 /* The five onboarding slides, lifted from the app so the site and the first
    run of the app tell the same story in the same words. */
@@ -151,6 +152,7 @@ function Icon({ name }) {
       </>
     ),
     flag: <path d="M5 21V4m0 1h11l-2 4 2 4H5" />,
+    download: <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />,
   }
   return (
     <svg
@@ -256,9 +258,16 @@ function App() {
               wherever you go.
             </p>
             <div className="actions">
-              <a className="btn" href="#get">Install She&rsquo;s Safe</a>
+              <a className="btn" href={APK_URL} download>
+                <Icon name="download" />
+                Install She&rsquo;s Safe
+              </a>
               <a className="btn btn-ghost" href="#features">See what it does</a>
             </div>
+            <p className="under-cta">
+              Android APK &middot; {APK_SIZE} &middot; free.{' '}
+              <a href="#get">iPhone or need help installing?</a>
+            </p>
             <ul className="proof">
               <li>
                 <strong>1 tap</strong>
@@ -352,10 +361,10 @@ function App() {
             </p>
             <div className="stores">
               <a className="store" href={APK_URL} download>
-                <Icon name="place" />
+                <Icon name="download" />
                 <span>
-                  <small>Download for</small>
-                  <strong>Android &middot; APK</strong>
+                  <small>Download for Android</small>
+                  <strong>shes-safe.apk &middot; {APK_SIZE}</strong>
                 </span>
               </a>
               <span className="store soon">
@@ -373,10 +382,27 @@ function App() {
                 </span>
               </span>
             </div>
+            <ol className="install-steps">
+              <li>
+                <strong>Tap download.</strong> Your browser may warn that APK
+                files can harm your device &mdash; choose <em>Download anyway</em>.
+              </li>
+              <li>
+                <strong>Open the file</strong> from your notifications or your
+                Downloads folder.
+              </li>
+              <li>
+                <strong>Allow this source.</strong> Android asks once whether
+                your browser may install apps. Turn it on, then press back.
+              </li>
+              <li>
+                <strong>Tap Install</strong>, open She&rsquo;s Safe, and set up
+                your safety profile.
+              </li>
+            </ol>
             <p className="fine">
-              Android 8.0 and above. On first install your phone may ask you to
-              allow apps from this source &mdash; that is Android&rsquo;s normal
-              prompt for a direct download.
+              Needs Android 8.0 or newer. On iPhone, the App Store build is on
+              the way &mdash; nothing to install yet.
             </p>
           </div>
         </section>
