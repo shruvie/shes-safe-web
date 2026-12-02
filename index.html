@@ -2,23 +2,155 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/app/logo_mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7B68EE" />
-    <title>She’s Safe — Your safety, always within reach</title>
+    <title>She’s Safe — Free Women’s Safety App, SOS &amp; Safe Routes</title>
     <meta
       name="description"
-      content="She’s Safe is a free women’s safety app: one-tap SOS to your trusted contacts, live walk tracking, safer routes and nearby safe places. Install for Android and iOS."
+      content="Free women’s safety app with one-tap SOS alerts, live walk tracking, trusted safety circle, safe routes, and nearby safe places for Android and iOS."
     />
-    <meta property="og:title" content="She’s Safe — Your safety, always within reach" />
+    <meta
+      name="keywords"
+      content="women safety app, personal safety app, SOS app, live walk tracking, safe routes, emergency contacts, nearby safe places, She's Safe, Android safety app"
+    />
+    <meta name="author" content="She’s Safe" />
+    <meta name="application-name" content="She’s Safe" />
+    <meta name="apple-mobile-web-app-title" content="She’s Safe" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#7B68EE" />
+    <!-- __SEO_CANONICAL__ -->
+
+    <link rel="icon" type="image/png" href="/app/logo_mark.png" />
+    <link rel="apple-touch-icon" href="/app/logo_mark.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      as="image"
+      href="/app/onboarding_img1.png"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="She’s Safe" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="She’s Safe — Free Women’s Safety App, SOS &amp; Safe Routes" />
     <meta
       property="og:description"
-      content="One-tap SOS, your trusted circle, safer routes home. Free women’s safety app."
+      content="One-tap SOS to your trusted contacts, live walk tracking, safer routes home, and nearby safe places. Free for Android and iOS."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/app/onboarding_img1.png" />
+    <!-- __SEO_OG_URL__ -->
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="She’s Safe — Free women’s safety app with one-tap SOS, trusted contacts, and safe routes"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="She’s Safe — Free Women’s Safety App, SOS &amp; Safe Routes" />
+    <meta
+      name="twitter:description"
+      content="One-tap SOS to your trusted contacts, live walk tracking, safer routes home, and nearby safe places. Free for Android and iOS."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="She’s Safe — Free women’s safety app with one-tap SOS, trusted contacts, and safe routes"
+    />
+
+    <!-- Fonts: load via link instead of CSS @import to avoid render-blocking waterfall -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    />
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "She’s Safe",
+            "description": "Free women’s safety app with one-tap SOS alerts, live walk tracking, trusted safety circle, safe routes, and nearby safe places.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "She’s Safe",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Android 8.0+",
+            "description": "She’s Safe is a free women’s safety app: one-tap SOS to your trusted contacts, live walk tracking, safer routes, nearby safe places, and incident reporting.",
+            "image": "/og-image.png",
+            "downloadUrl": "/downloads/shes-safe.apk",
+            "softwareHelp": "#get",
+            "featureList": [
+              "One-tap SOS with live location and quick police call",
+              "Trusted safety circle invited via WhatsApp",
+              "Safe journeys and route comparison",
+              "Walk with me real-time tracking and check-ins",
+              "Find nearby safe places such as pharmacies, cafes, and stations",
+              "Community incident reporting"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is She’s Safe free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every safety feature — SOS, walk with me, safe routes, incident reports — is free, and we have no plans to put safety behind a paywall."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who can see my location?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only the trusted contacts you invite, and only when you raise an SOS or start a walk or journey. Nothing is shared in the background."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work without internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SOS falls back to your phone’s messaging and dialler, so your contacts and the police can still be reached on a weak connection. Maps and safe places need data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is it on the App Store and Play Store?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both listings are on the way. Until they are live you can install the Android build directly from this page."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Enable scroll-reveal animations only when JS runs so crawlers and no-JS environments see all content -->
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
   </head>
   <body>
     <div id="root"></div>

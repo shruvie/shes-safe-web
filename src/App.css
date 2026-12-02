@@ -1,10 +1,27 @@
+/* ---------- accessibility skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--night);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.skip-link:focus {
+  left: 16px;
+}
+
 /* ---------- reveal on scroll ---------- */
-[data-reveal] {
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-[data-reveal].in {
+.js [data-reveal].in {
   opacity: 1;
   transform: none;
 }
@@ -261,12 +278,17 @@
   position: relative;
   max-height: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
 }
 
-.copy h3 {
+.copy h3,
+.copy .phone-title {
+  margin: 0 0 3px;
   font-size: 1.32rem;
-  margin-bottom: 3px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 .tagline {
   font-style: italic;
@@ -578,7 +600,7 @@ a.store:hover {
 }
 .store.soon svg,
 .store.soon small {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .install-steps {
@@ -641,6 +663,13 @@ a.store:hover {
 }
 .qa {
   border-bottom: 1px solid var(--line);
+}
+.qa h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
 }
 .qa button {
   width: 100%;
@@ -714,14 +743,28 @@ footer {
   border-radius: 8px;
 }
 footer p {
-  margin: 10px 0 22px;
+  margin: 10px 0 18px;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.8);
+}
+.foot-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.foot-nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 footer small {
   display: block;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ---------- responsive ---------- */

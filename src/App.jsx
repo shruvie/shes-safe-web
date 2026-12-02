@@ -10,6 +10,8 @@ const APK_SIZE = '117 MB'
 const slides = [
   {
     image: '/app/onboarding_img1.png',
+    width: 1236,
+    height: 1422,
     title: 'Welcome!',
     tagline: 'Your safety, always within reach.',
     body: 'Stay connected, stay prepared, and feel safer wherever you go.',
@@ -17,6 +19,8 @@ const slides = [
   },
   {
     image: '/app/onboarding_img2.png',
+    width: 1236,
+    height: 1422,
     title: 'Emergency Help!',
     tagline: 'Help when you need it.',
     body: 'Send an SOS alert to your trusted contacts with one tap.',
@@ -24,6 +28,8 @@ const slides = [
   },
   {
     image: '/app/onboarding_img3.png',
+    width: 1206,
+    height: 1416,
     title: 'Stay Connected',
     tagline: 'Your people, your safety net',
     body: 'Add emergency contacts who can be there when you need them most.',
@@ -31,6 +37,8 @@ const slides = [
   },
   {
     image: '/app/onboarding_img4.png',
+    width: 1236,
+    height: 1422,
     title: 'Safe Routes!',
     tagline: 'Know your way, feel safer.',
     body: 'Plan a journey, see how an area reads, and pick the way you trust.',
@@ -38,6 +46,8 @@ const slides = [
   },
   {
     image: '/app/onboarding_img5.png',
+    width: 1206,
+    height: 1416,
     title: 'You’re in Control!',
     tagline: 'Safety that works for you.',
     body: 'Set up your safety profile and take control of your journey.',
@@ -170,18 +180,42 @@ function Icon({ name }) {
 }
 
 /** The phone frame used in the hero and the tour, wrapping one slide. */
-function Phone({ index, className = '' }) {
+function Phone({
+  index,
+  className = '',
+  eager = false,
+  decorative = false,
+  heading = true,
+}) {
   const slide = slides[index]
+  const TitleTag = heading ? 'h3' : 'p'
+  const altText = decorative
+    ? ''
+    : `She’s Safe app screen — ${slide.title}: ${slide.tagline}`
+
   return (
-    <div className={`phone ${slide.onLilac ? 'on-lilac' : 'on-white'} ${className}`}>
+    <div
+      className={`phone ${slide.onLilac ? 'on-lilac' : 'on-white'} ${className}`}
+      aria-hidden={decorative || undefined}
+    >
       <div className="phone-screen">
         <span className="skip">Skip &rarr;</span>
         <div className="art">
           {slide.onLilac && <span className="disc" />}
-          <img src={slide.image} alt="" loading="lazy" />
+          <img
+            src={slide.image}
+            alt={altText}
+            width={slide.width}
+            height={slide.height}
+            loading={eager ? 'eager' : 'lazy'}
+            fetchPriority={eager ? 'high' : undefined}
+            decoding="async"
+          />
         </div>
         <div className="copy">
-          <h3>{slide.title}</h3>
+          <TitleTag className={heading ? undefined : 'phone-title'}>
+            {slide.title}
+          </TitleTag>
           <p className="tagline">{slide.tagline}</p>
           <p className="body">{slide.body}</p>
         </div>
@@ -229,13 +263,16 @@ function App() {
   const [tour, setTour] = useState(0)
 
   return (
-    <div ref={page}>
+    <div id="top" ref={page}>
+      <a className="skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <header className="nav">
-        <a className="brand" href="#top">
+        <a className="brand" href="#top" aria-label="She’s Safe home">
           <img src="/app/logo_mark.png" alt="" width="34" height="34" />
           <span>She&rsquo;s Safe</span>
         </a>
-        <nav>
+        <nav aria-label="Primary navigation">
           <a href="#features">Features</a>
           <a href="#how">How it works</a>
           <a href="#tour">The app</a>
@@ -244,11 +281,11 @@ function App() {
         <a className="btn btn-sm" href="#get">Get the app</a>
       </header>
 
-      <main id="top">
-        <section className="hero">
+      <main id="main-content">
+        <section className="hero" aria-labelledby="hero-heading">
           <div className="hero-copy" data-reveal>
             <span className="pill">Free &middot; Android &amp; iOS</span>
-            <h1>
+            <h1 id="hero-heading">
               Your safety,<br />
               <em>always within reach.</em>
             </h1>
@@ -258,7 +295,12 @@ function App() {
               wherever you go.
             </p>
             <div className="actions">
-              <a className="btn" href={APK_URL} download>
+              <a
+                className="btn"
+                href={APK_URL}
+                download
+                type="application/vnd.android.package-archive"
+              >
                 <Icon name="download" />
                 Install She&rsquo;s Safe
               </a>
@@ -284,16 +326,16 @@ function App() {
             </ul>
           </div>
           <div className="hero-art" data-reveal>
-            <Phone index={1} className="p-left" />
-            <Phone index={0} className="p-mid" />
-            <Phone index={2} className="p-right" />
+            <Phone index={1} className="p-left" decorative heading={false} />
+            <Phone index={0} className="p-mid" eager heading={false} />
+            <Phone index={2} className="p-right" decorative heading={false} />
           </div>
         </section>
 
-        <section id="features" className="section">
+        <section id="features" className="section" aria-labelledby="features-heading">
           <div className="head" data-reveal>
             <span className="eyebrow">What&rsquo;s inside</span>
-            <h2>Six ways it has your back</h2>
+            <h2 id="features-heading">Six ways it has your back</h2>
             <p>
               Every screen is built for the moment you actually need it &mdash;
               quick to reach, hard to fumble.
@@ -312,10 +354,10 @@ function App() {
           </div>
         </section>
 
-        <section id="how" className="section band">
+        <section id="how" className="section band" aria-labelledby="how-heading">
           <div className="head" data-reveal>
             <span className="eyebrow">Getting started</span>
-            <h2>Set up once. Covered from then on.</h2>
+            <h2 id="how-heading">Set up once. Covered from then on.</h2>
           </div>
           <ol className="steps">
             {steps.map((s) => (
@@ -328,10 +370,10 @@ function App() {
           </ol>
         </section>
 
-        <section id="tour" className="section tour">
+        <section id="tour" className="section tour" aria-labelledby="tour-heading">
           <div className="head" data-reveal>
             <span className="eyebrow">A look inside</span>
-            <h2>The first five screens</h2>
+            <h2 id="tour-heading">The first five screens</h2>
             <p>This is exactly what opening She&rsquo;s Safe looks like.</p>
           </div>
           <div className="tour-body" data-reveal>
@@ -341,6 +383,7 @@ function App() {
                 <button
                   key={s.title}
                   type="button"
+                  aria-pressed={i === tour}
                   className={i === tour ? 'on' : ''}
                   onClick={() => setTour(i)}
                 >
@@ -352,15 +395,20 @@ function App() {
           </div>
         </section>
 
-        <section id="get" className="section get">
+        <section id="get" className="section get" aria-labelledby="get-heading">
           <div className="get-inner" data-reveal>
-            <h2>Get She&rsquo;s Safe</h2>
+            <h2 id="get-heading">Get She&rsquo;s Safe</h2>
             <p>
               Install it, add your people, and head out knowing they are one tap
               away.
             </p>
             <div className="stores">
-              <a className="store" href={APK_URL} download>
+              <a
+                className="store"
+                href={APK_URL}
+                download
+                type="application/vnd.android.package-archive"
+              >
                 <Icon name="download" />
                 <span>
                   <small>Download for Android</small>
@@ -407,25 +455,36 @@ function App() {
           </div>
         </section>
 
-        <section id="faq" className="section">
+        <section id="faq" className="section" aria-labelledby="faq-heading">
           <div className="head" data-reveal>
             <span className="eyebrow">Questions</span>
-            <h2>Good to know</h2>
+            <h2 id="faq-heading">Good to know</h2>
           </div>
           <div className="faq" data-reveal>
-            {faqs.map((f, i) => (
-              <div className={`qa ${open === i ? 'open' : ''}`} key={f.q}>
-                <button
-                  type="button"
-                  aria-expanded={open === i}
-                  onClick={() => setOpen(open === i ? null : i)}
-                >
-                  <span>{f.q}</span>
-                  <i aria-hidden="true" />
-                </button>
-                <p>{f.a}</p>
-              </div>
-            ))}
+            {faqs.map((f, i) => {
+              const btnId = `faq-q-${i}`
+              const ansId = `faq-a-${i}`
+              const isOpen = open === i
+              return (
+                <div className={`qa ${isOpen ? 'open' : ''}`} key={f.q}>
+                  <h3>
+                    <button
+                      id={btnId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={ansId}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                    >
+                      <span>{f.q}</span>
+                      <i aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <p id={ansId} role="region" aria-labelledby={btnId}>
+                    {f.a}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </section>
       </main>
@@ -436,6 +495,13 @@ function App() {
           <span>She&rsquo;s Safe</span>
         </div>
         <p>Your safety, always within reach.</p>
+        <nav className="foot-nav" aria-label="Footer navigation">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#tour">The app</a>
+          <a href="#get">Install</a>
+          <a href="#faq">FAQ</a>
+        </nav>
         <small>
           In an emergency, always call your local emergency number. India: 112
           &middot; Women&rsquo;s helpline: 1091
